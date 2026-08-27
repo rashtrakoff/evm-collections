@@ -1,0 +1,41 @@
+1. Construction and transient lifetime
+  1.1 testCreateReturnsFreshIsolatedHandles
+    Fresh handles are unique and do not observe each other's entries or lengths.
+  1.2 testTransientStateResetsBetweenTransactions
+    Constructor-seeded transient state is absent in the later test transaction.
+  1.3 testSlotDomainsRemainSeparatedForAdversarialKeys
+    Zero, domain constants, and another map handle remain ordinary isolated keys.
+
+2. Membership and value semantics
+  2.1 testSetReturnValueTracksMembershipChanges
+    Set reports insert, overwrite, existing zero-removal, and absent zero no-op.
+  2.2 testZeroKeyAndZeroValueSemantics
+    The zero key is valid and a zero value means absence.
+  2.3 testRemoveAndReadConsistencyAcrossUpdates
+    Remove is idempotent and get, tryGet, contains, and length agree.
+
+3. Dense enumeration
+  3.1 testAtAndTryAtForValidAndOutOfBoundsIndices
+    Valid indexed reads work and tryAt returns the zero tuple out of bounds.
+  3.2 testAtErrorReportsIndexAndLength
+    at reverts with the requested index and current length.
+  3.3 testEntriesReturnsDenseCurrentPairs
+    entries returns current key-value pairs without removed holes.
+  3.4 testRemovalUsesSwapAndPopForFirstMiddleAndLast
+    Removing first, middle, and last positions preserves dense swap-and-pop order.
+  3.5 testReinsertionAppendsAfterSwapAndPop
+    A removed key is appended when inserted again.
+
+4. Call-context behavior
+  4.1 testStateSurvivesExternalSelfCall
+    Same-address external self-calls observe transaction-local state.
+  4.2 testStateIsolatedAcrossOrdinaryCalls
+    An ordinary call into another contract cannot observe the caller's transient state.
+  4.3 testStateSharedThroughDelegateCall
+    Delegatecall observes the caller's transient state.
+
+5. Fuzzed model agreement
+  5.1 testFuzz_SequenceMatchesReferenceModel
+    Each generated operation sequence runs in one transaction and matches a simple model.
+  5.2 testFuzz_RepeatedUpdates
+    Repeated nonzero updates preserve one membership slot and replace its value.

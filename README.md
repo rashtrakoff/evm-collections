@@ -1,66 +1,40 @@
-## Foundry
+# evm-collections
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Small, focused collection libraries for Solidity.
 
-Foundry consists of:
+## Collections
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- `TransientBytes32MapLib`: a transaction-scoped, enumerable `bytes32 => bytes32` map backed entirely by EIP-1153 transient storage.
 
-## Documentation
+Each call to `create()` returns a fresh isolated map. Maps disappear automatically at the end of the transaction. The zero key is supported; a zero value means “absent.”
 
-https://book.getfoundry.sh/
+## Install
 
-## Usage
+This repository is not presented as a published package or tagged release. Pin a reviewed commit:
 
-### Build
-
-```shell
-$ forge build
+```sh
+forge install rashtrakoff/evm-collections@<commit>
 ```
 
-### Test
+Then import the library (the default Foundry dependency directory is shown):
 
-```shell
-$ forge test
+```solidity
+import {
+    TransientBytes32Map,
+    TransientBytes32MapLib
+} from "evm-collections/src/TransientBytes32MapLib.sol";
+
+using TransientBytes32MapLib for TransientBytes32Map;
+
+TransientBytes32Map map = TransientBytes32MapLib.create();
+map.set(bytes32("answer"), bytes32(uint256(42)));
 ```
 
-### Format
+See [Developer integration](docs/DEVELOPERS.md) for installation variants, the full API, storage layout, and call-context caveats. See [ELI5](docs/ELI5.md) for a plain-language explanation.
 
-```shell
-$ forge fmt
-```
+## Compatibility and status
 
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+- Solidity `0.8.36`
+- Cancun-or-later EVM, because the library uses `TSTORE` and `TLOAD`
+- MIT licensed
+- Unaudited; use at your own risk
