@@ -6,7 +6,7 @@ The library is unaudited. Review it for your application before production use.
 
 ## Requirements
 
-- Solidity `>=0.8.24 <0.9.0`. This repository pins `solc 0.8.36` in `foundry.toml`.
+- Solidity `0.8.36`.
 - A Cancun-or-later EVM, for `TSTORE` and `TLOAD`.
 - Foundry for the installation and test commands below.
 
@@ -46,7 +46,7 @@ evm-collections/=dependencies/evm-collections-1.0.0/
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.8.24 <0.9.0;
+pragma solidity 0.8.36;
 
 import {
     TransientBytes32Map,

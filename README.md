@@ -34,7 +34,7 @@ See [Developer integration](docs/DEVELOPERS.md) for installation variants, the f
 
 ## Compatibility and status
 
-- Solidity `>=0.8.24 <0.9.0`; this repository pins `0.8.36`
+- Solidity `0.8.36`
 - Cancun-or-later EVM, because the library uses `TSTORE` and `TLOAD`
 - MIT licensed
 - Unaudited; use at your own risk

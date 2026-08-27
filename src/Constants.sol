@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.8.24 <0.9.0;
+pragma solidity 0.8.36;
 
 bytes32 constant TRANSIENT_BYTES32_MAP_COUNTER_SLOT = keccak256("evm-collections.TransientBytes32MapLib.counter");
 bytes32 constant TRANSIENT_BYTES32_MAP_ID_DOMAIN = keccak256("evm-collections.TransientBytes32MapLib.id");
