@@ -92,5 +92,3 @@ This lets a simple read return zero for “not found.” When a caller wants an 
 - **Readable implementation:** the source uses straightforward Solidity plus small memory-safe assembly helpers for `TLOAD`, `TSTORE`, and hashing, rather than aggressive gas tricks.
 
 The library requires Solidity `0.8.36` and a Cancun-or-later EVM. It is MIT licensed and unaudited.
-
-OpenMF inspired the general idea, but OpenMF is not changed or included here. Its specialized table is backed by memory; this library's map is backed entirely by transient storage.

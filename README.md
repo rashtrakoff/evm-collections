@@ -38,5 +38,3 @@ See [Developer integration](docs/DEVELOPERS.md) for installation variants, the f
 - Cancun-or-later EVM, because the library uses `TSTORE` and `TLOAD`
 - MIT licensed
 - Unaudited; use at your own risk
-
-The general idea was inspired by OpenMF. OpenMF is not modified or included here, and its specialized memory-backed table is not this transient-storage implementation.

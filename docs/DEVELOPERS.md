@@ -193,8 +193,6 @@ forge test --match-path test/TransientBytes32MapLib.t.sol
 
 The behavioral test outline is in `test/TransientBytes32MapLib.tree`. The repository config compiles for Cancun with Solidity 0.8.36.
 
-## Provenance and license
-
-OpenMF inspired the general hashtable idea. OpenMF is not modified or included, and its memory-backed specialized table is not this fully transient implementation.
+## License
 
 This repository is MIT licensed; see `LICENSE`.
